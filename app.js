@@ -44,7 +44,7 @@ function catAvatar(cls='',fur=state.fur,portrait=false){
  const uid='kitten'+(++artworkId),x=look.column*627+(portrait?145:60),y=portrait?420:418,w=portrait?300:440,h=portrait?250:418;
  const eye=look.nativeEye;
  const label=`${fur} котёнок, ${eye} глаза`;
- return `<div class="cat-avatar ${cls} ${portrait?'cat-portrait':''}" role="img" aria-label="${label}" data-fur="${fur}" data-eyes="${eye}"><svg viewBox="${x} ${y} ${w} ${h}" preserveAspectRatio="xMidYMax meet" aria-hidden="true"><defs><clipPath id="${uid}-frame"><rect x="${x}" y="${y}" width="${w}" height="${h}"/></clipPath></defs><g clip-path="url(#${uid}-frame)"><image href="assets/kitten-colors.webp" width="1881" height="836"/></g></svg></div>`;
+ return `<div class="cat-avatar ${cls} ${portrait?'cat-portrait':''}" role="img" aria-label="${label}" data-fur="${fur}" data-eyes="${eye}"><svg viewBox="${x} ${y} ${w} ${h}" preserveAspectRatio="${portrait?'xMidYMid slice':'xMidYMax meet'}" aria-hidden="true"><defs><clipPath id="${uid}-frame"><rect x="${x}" y="${y}" width="${w}" height="${h}"/></clipPath></defs><g clip-path="url(#${uid}-frame)"><image href="assets/kitten-colors.webp" width="1881" height="836"/></g></svg></div>`;
 }
 
 function chooseFur(v){state.fur=v;save();render()}
