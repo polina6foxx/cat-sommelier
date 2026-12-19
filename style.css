@@ -88,7 +88,7 @@
 
 .screen.home,.home-loop-flat{background:#e8c4a4}
 
-.screen.home,.home-loop-flat{background:#e5bc9a}.home-loop-canvas{position:absolute;inset:0;width:100%;height:100%;display:block;border:0;border-radius:0;pointer-events:none;z-index:1}
+.screen.home,.home-loop-flat{background:#e5bc9a}
 
 .screen.home:has(.home-loop-blended) {
   background: linear-gradient(116deg, #d4b9a0, #dec5aa 52%, #f0d8ba);
@@ -99,3 +99,7 @@
     linear-gradient(to right, transparent, #000 10%, #000 90%, transparent);
   mask-composite: intersect;
 }
+
+html { touch-action: pan-x pan-y; }
+.home-video-play { position:absolute; right:12px; bottom:12px; width:44px; height:44px; border:1px solid #edc99e; border-radius:50%; background:#4a2607; color:#fff5e8; pointer-events:auto; }
+.home-video-play[hidden] { display:none; }
