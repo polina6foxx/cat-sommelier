@@ -12,21 +12,28 @@ const showFallback=()=>{
   fallback=document.createElement('img');
   fallback.className='home-video-fallback';
   fallback.alt='';
+  fallback.addEventListener('load',()=>{
+    if(!stage.isConnected)return;
+    clearTimeout(startTimer);
+    media.pause();
+    media.replaceWith(fallback);
+    playButton.hidden=true;
+  },{once:true});
+  fallback.addEventListener('error',()=>{
+    fallback=null;
+    playButton.hidden=false;
+  },{once:true});
   fallback.src=media.dataset.fallback;
-  frame.append(fallback);
-  playButton.hidden=true;
 };
 const checkPlayback=()=>{
   clearTimeout(startTimer);
   const position=media.currentTime;
   startTimer=setTimeout(()=>{
-    if(media.paused||media.currentTime===position)showFallback();
+    if(stage.isConnected&&(media.paused||media.currentTime===position))showFallback();
   },2200);
 };
 media.addEventListener('timeupdate',()=>{
-  if(media.paused)return;
-  fallback?.remove();
-  fallback=null;
+  if(media.paused||fallback)return;
   playButton.hidden=true;
   checkPlayback();
 });
